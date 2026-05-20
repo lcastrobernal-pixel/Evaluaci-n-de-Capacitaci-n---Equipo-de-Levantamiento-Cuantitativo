@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de Habilitación — Encuestadores/as · ANSV 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003189;--blue2:#1a4aaa;--blue3:#e6eef9;
+  --orange:#da723f;--orange2:#fdf0e8;
+  --green:#186a3b;--green2:#e8f5ed;
+  --red:#b91c1c;--red2:#fef2f2;
+  --yellow:#92400e;--yellow2:#fffbeb;
+  --gray50:#f8f9fc;--gray100:#f0f2f7;--gray200:#dde2ed;
+  --gray400:#8892aa;--gray600:#4a5568;--gray800:#1a202c;
+  --white:#fff;--r:12px;--rs:8px;
+  --shadow:0 2px 16px rgba(0,49,137,.08);
+  --shadowmd:0 4px 24px rgba(0,49,137,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--gray50);color:var(--gray800);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* HEADER */
+.hdr{background:var(--blue);position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,49,137,.3)}
+.hdr-inner{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.hdr-logo{width:38px;height:38px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;letter-spacing:.04em;flex-shrink:0}
+.hdr-txt h1{font-size:13px;font-weight:600;color:#fff}
+.hdr-txt p{font-size:11px;color:rgba(255,255,255,.6)}
+.hdr-prog{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.prog-track{width:110px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--orange);border-radius:2px;transition:width .4s}
+.prog-lbl{font-size:11px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums;font-family:'JetBrains Mono',monospace}
+
+/* MAIN */
+.main{max-width:820px;margin:0 auto;padding:24px 20px 64px}
+
+/* PORTADA */
+#pg-cover{animation:fadeUp .5s ease}
+.cover-hero{background:var(--blue);border-radius:var(--r);padding:36px 32px;position:relative;overflow:hidden;margin-bottom:16px}
+.cover-hero::before,.cover-hero::after{content:'';position:absolute;border-radius:50%}
+.cover-hero::before{width:220px;height:220px;background:rgba(218,114,63,.12);top:-60px;right:-60px}
+.cover-hero::after{width:120px;height:120px;background:rgba(255,255,255,.05);bottom:-40px;left:-20px}
+.cover-tag{display:inline-flex;align-items:center;gap:5px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.cover-hero h2{font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;position:relative}
+.cover-hero p{color:rgba(255,255,255,.72);font-size:14px;position:relative;max-width:480px}
+.cover-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.cstat{background:var(--white);border:1px solid var(--gray200);border-radius:var(--rs);padding:14px;text-align:center}
+.cstat .cn{font-size:26px;font-weight:700;color:var(--blue);line-height:1}
+.cstat .cl{font-size:11px;color:var(--gray400);margin-top:3px}
+.cover-rules{background:var(--blue3);border-radius:var(--rs);padding:14px 18px;margin-bottom:14px}
+.cover-rules h3{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.cover-rules li{font-size:13px;color:var(--gray600);list-style:none;display:flex;align-items:flex-start;gap:7px;padding:3px 0}
+.cover-rules li::before{content:'→';color:var(--orange);font-weight:700;flex-shrink:0}
+.rubric-box{background:var(--yellow2);border:1px solid #fde68a;border-radius:var(--rs);padding:12px 16px;margin-bottom:14px}
+.rubric-box h3{font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.rubric-box p{font-size:13px;color:var(--yellow);line-height:1.5}
+.name-wrap{margin-bottom:14px}
+.name-wrap label{display:block;font-size:13px;font-weight:600;color:var(--gray600);margin-bottom:5px}
+.name-wrap input{width:100%;padding:10px 13px;border:1.5px solid var(--gray200);border-radius:var(--rs);font-family:inherit;font-size:15px;color:var(--gray800);background:#fff;outline:none;transition:border-color .15s}
+.name-wrap input:focus{border-color:var(--blue)}
+.btn-start{width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.02em;transition:background .15s,transform .1s}
+.btn-start:hover{background:var(--blue2)}
+
+/* QUIZ */
+#pg-quiz{display:none;animation:fadeUp .4s ease}
+.sec-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sec-chip.blue{background:var(--blue3);color:var(--blue)}
+.sec-chip.orange{background:var(--orange2);color:var(--orange)}
+.sec-chip.green{background:var(--green2);color:var(--green)}
+.q-card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadowmd);margin-bottom:14px;overflow:hidden}
+.q-hd{padding:18px 22px 14px;border-bottom:1px solid var(--gray100);display:flex;gap:12px;align-items:flex-start}
+.q-num{width:30px;height:30px;border-radius:7px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.q-num.org{background:var(--orange)}
+.q-num.grn{background:var(--green)}
+.q-num.crit{box-shadow:0 0 0 2px #fde68a}
+.q-txt{font-size:14px;font-weight:600;color:var(--gray800);line-height:1.45}
+.q-ctx{font-size:12px;color:var(--gray400);font-style:italic;margin-top:3px;font-weight:400}
+.q-crit-tag{font-size:10px;font-weight:700;color:var(--yellow);background:var(--yellow2);padding:2px 7px;border-radius:10px;margin-top:4px;display:inline-block;letter-spacing:.04em}
+.q-opts{padding:14px 22px 18px;display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border:1.5px solid var(--gray200);border-radius:var(--rs);cursor:pointer;font-size:13.5px;color:var(--gray600);background:#fff;transition:all .15s;user-select:none;line-height:1.4}
+.opt:hover{border-color:var(--blue);background:var(--blue3);color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue3);color:var(--blue);font-weight:500}
+.opt.ok{border-color:var(--green);background:var(--green2);color:var(--green);font-weight:500}
+.opt.err{border-color:var(--red);background:var(--red2);color:var(--red)}
+.opt.show-ok{border-color:var(--green);background:var(--green2);color:var(--green);opacity:.65}
+.opt-k{width:22px;height:22px;border-radius:5px;background:var(--gray100);color:var(--gray400);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.opt.sel .opt-k,.opt.ok .opt-k,.opt.show-ok .opt-k{background:var(--green);color:#fff}
+.opt.err .opt-k{background:var(--red);color:#fff}
+.q-fb{margin:0 22px 18px;padding:11px 14px;border-radius:var(--rs);font-size:13px;line-height:1.5;display:none}
+.q-fb.show{display:block;animation:fadeIn .3s}
+.q-fb.ok{background:var(--green2);color:var(--green);border-left:3px solid var(--green)}
+.q-fb.err{background:var(--red2);color:#7f1d1d;border-left:3px solid var(--red)}
+.q-fb strong{font-weight:700}
+
+/* NAV */
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0;gap:10px;flex-wrap:wrap}
+.btn-nav{padding:11px 22px;border-radius:var(--rs);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.btn-prev{background:var(--white);color:var(--gray600);border-color:var(--gray200)}
+.btn-prev:hover{border-color:var(--blue);color:var(--blue)}
+.btn-nxt{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-nxt:hover{background:var(--blue2)}
+.btn-nxt:disabled{opacity:.4;cursor:default}
+.btn-fin{background:var(--orange);color:#fff;border-color:var(--orange);padding:11px 28px}
+.btn-fin:hover{background:#c06030}
+.nav-info{font-size:12px;color:var(--gray400)}
+
+/* RESULTADOS */
+#pg-res{display:none;animation:fadeUp .5s}
+.res-hero{border-radius:var(--r);padding:32px 28px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden}
+.res-hero.pass{background:var(--green)}
+.res-hero.fail{background:var(--blue)}
+.res-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.res-verdict{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px}
+.res-score{font-size:68px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.res-of{font-size:15px;color:rgba(255,255,255,.75);margin-top:4px}
+.res-msg{margin-top:12px;font-size:15px;color:#fff;font-weight:500}
+.res-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:5px}
+
+/* RÚBRICA RESULTADO */
+.rubric-result{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:14px}
+.rubric-result h3{font-size:12px;font-weight:700;color:var(--gray400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--gray100)}
+.crit-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--gray100);font-size:13px}
+.crit-row:last-child{border-bottom:none;padding-bottom:0}
+.crit-score{min-width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.crit-score.s2{background:var(--green2);color:var(--green)}
+.crit-score.s1{background:var(--yellow2);color:var(--yellow)}
+.crit-score.s0{background:var(--red2);color:var(--red)}
+.crit-label{flex:1;line-height:1.4;color:var(--gray800)}
+.crit-label small{font-size:11px;color:var(--gray400);display:block;margin-top:2px}
+.crit-critical{font-size:10px;font-weight:700;color:var(--yellow);background:var(--yellow2);padding:1px 6px;border-radius:8px;margin-left:6px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.scard{background:var(--white);border:1px solid var(--gray200);border-radius:var(--rs);padding:16px;text-align:center}
+.scard .sn{font-size:24px;font-weight:700;line-height:1}
+.scard .sl{font-size:11px;color:var(--gray400);margin-top:2px}
+.scard.blue .sn{color:var(--blue)}
+.scard.green .sn{color:var(--green)}
+.scard.red .sn{color:var(--red)}
+.scard.org .sn{color:var(--orange)}
+
+.sec-review{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:14px}
+.sec-review h3{font-size:12px;font-weight:700;color:var(--gray400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray100)}
+.rev-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--gray100);font-size:12.5px}
+.rev-item:last-child{border-bottom:none;padding-bottom:0}
+.rev-icon{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px}
+.rev-icon.ok{background:var(--green2);color:var(--green)}
+.rev-icon.err{background:var(--red2);color:var(--red)}
+.rev-q{color:var(--gray800);line-height:1.4;flex:1}
+.rev-a{font-size:11.5px;color:var(--gray400);margin-top:2px}
+.rev-a .wa{color:var(--red);font-weight:500}
+.rev-a .ra{color:var(--green);font-weight:500}
+
+.share-box{background:var(--blue3);border-radius:var(--rs);padding:16px 18px;margin-bottom:14px}
+.share-box h3{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:5px}
+.share-box p{font-size:13px;color:var(--gray600);line-height:1.5}
+.btn-copy{margin-top:10px;padding:8px 16px;background:var(--blue);color:#fff;border:none;border-radius:var(--rs);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.btn-retry{width:100%;padding:13px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--rs);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;margin-top:6px}
+.btn-retry:hover{background:var(--blue3)}
+
+/* INSTRUCCIONES FORMULARIO EXTERNO */
+.ext-box{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin-top:12px}
+.ext-box h2{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.platform-card{border:1px solid var(--gray200);border-radius:var(--rs);padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+.platform-card.top{border-color:var(--blue);border-width:2px}
+.plat-icon{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.plat-name{font-size:15px;font-weight:700;color:var(--gray800);margin-bottom:3px}
+.plat-desc{font-size:13px;color:var(--gray600);line-height:1.5}
+.plat-steps{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.plat-step{font-size:12.5px;color:var(--gray600);display:flex;gap:7px;align-items:flex-start}
+.plat-step-n{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.plat-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 14px;background:var(--blue);color:#fff;border-radius:var(--rs);font-size:12px;font-weight:600;text-decoration:none}
+.plat-link:hover{background:var(--blue2)}
+.plat-link.org{background:var(--orange)}
+.plat-link.org:hover{background:#c06030}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px}
+.badge.free{background:var(--green2);color:var(--green)}
+.badge.best{background:var(--blue3);color:var(--blue)}
+.tip-strip{background:var(--orange2);border-radius:var(--rs);padding:10px 14px;font-size:12.5px;color:var(--orange);line-height:1.5;margin-top:4px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:580px){
+  .main{padding:14px 14px 48px}
+  .cover-hero,.cover-body{padding:22px 18px}
+  .q-hd,.q-opts{padding:14px 14px 12px}
+  .q-fb{margin:0 14px 14px}
+  .res-hero{padding:24px 18px}
+  .res-score{font-size:52px}
+  .prog-track{width:70px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-logo">ANSV</div>
+    <div class="hdr-txt">
+      <h1>Evaluación de Habilitación · Encuestadores/as</h1>
+      <p>Contrato ANSV-124-2025 · Producto 3 · Capacitación 2</p>
+    </div>
+    <div class="hdr-prog" id="hdr-prog" style="display:none">
+      <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+      <span class="prog-lbl" id="plbl">0/30</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════ PORTADA ══════════ -->
+<div id="pg-cover">
+  <div class="cover-hero">
+    <div class="cover-tag">&#9679; Habilitación oficial — Campo 2026</div>
+    <h2>Evaluación de Capacitación<br>Equipo de Levantamiento Cuantitativo</h2>
+    <p>Basada en el Plan de Capacitación v0.2, la presentación de la Capacitación 2 y el Formato de habilitación CAM-HAB-02.</p>
+  </div>
+  <div class="cover-grid">
+    <div class="cstat"><div class="cn">30</div><div class="cl">Preguntas</div></div>
+    <div class="cstat"><div class="cn">6</div><div class="cl">Secciones</div></div>
+    <div class="cstat"><div class="cn">80%</div><div class="cl">Para aprobar</div></div>
+    <div class="cstat"><div class="cn">~25 min</div><div class="cl">Tiempo</div></div>
+  </div>
+  <div class="rubric-box">
+    <h3>Criterios de habilitación (Rúbrica CAM-HAB-02)</h3>
+    <p>Esta evaluación verifica los 7 criterios de la rúbrica para encuestadores/as: presentación y legitimación · aplicación correcta del instrumento · manejo de KoBoToolbox · calidad del diligenciamiento · consentimiento y trato digno · manejo de casos difíciles · cierre de jornada. Los criterios marcados como <strong>críticos</strong> requieren puntaje mínimo para habilitar.</p>
+  </div>
+  <div class="cover-rules">
+    <h3>Instrucciones</h3>
+    <ul>
+      <li>Lee cada pregunta con calma — algunas tienen detalles técnicos del instrumento.</li>
+      <li>Al responder cada pregunta verás retroalimentación inmediata con la justificación.</li>
+      <li>Al final recibirás tu resultado por rúbrica y podrás copiarlo para enviarlo al coordinador/a.</li>
+      <li>Puntaje mínimo de aprobación: <strong>24 de 30 respuestas correctas (80%)</strong>.</li>
+      <li>Preguntas con etiqueta <strong>CRITERIO CRÍTICO</strong> reflejan los ítems obligatorios de la rúbrica.</li>
+    </ul>
+  </div>
+  <div class="name-wrap">
+    <label for="nombre">Tu nombre completo <span style="color:var(--red)">*</span></label>
+    <input type="text" id="nombre" placeholder="Ej: María Fernanda López Rincón" autocomplete="name">
+  </div>
+  <button class="btn-start" onclick="startQuiz()">Iniciar evaluación →</button>
+
+  <!-- GUÍA DE PLATAFORMAS EXTERNAS -->
+  <div class="ext-box">
+    <h2>¿Quieres publicar este quiz en línea?</h2>
+    <p style="font-size:13px;color:var(--gray600);margin-bottom:16px">Esta evaluación funciona como archivo HTML independiente que puedes abrir en cualquier navegador. Si quieres compartirla con un enlace, aquí tienes las opciones más fáciles y gratuitas:</p>
+
+    <div class="platform-card top">
+      <div class="plat-icon" style="background:#4285F4">G</div>
+      <div>
+        <div class="plat-name">Google Forms <span class="badge best">Recomendado</span><span class="badge free">Gratis</span></div>
+        <div class="plat-desc">Ideal si quieres recolectar respuestas centralizadas con nombre, fecha y puntaje automático. Puedes ver resultados en hoja de cálculo en tiempo real.</div>
+        <div class="plat-steps">
+          <div class="plat-step"><div class="plat-step-n">1</div><span>Ve a <strong>forms.google.com</strong> e inicia sesión con Gmail.</span></div>
+          <div class="plat-step"><div class="plat-step-n">2</div><span>Crea un formulario en blanco. Activa <strong>"Cuestionario"</strong> en Configuración → Puntuación automática.</span></div>
+          <div class="plat-step"><div class="plat-step-n">3</div><span>Agrega las 30 preguntas de opción múltiple con las respuestas correctas marcadas. Puedes copiarlas de este archivo HTML.</span></div>
+          <div class="plat-step"><div class="plat-step-n">4</div><span>Pulsa <strong>"Enviar"</strong> → copia el enlace. Compártelo por WhatsApp o correo con los encuestadores/as.</span></div>
+          <div class="plat-step"><div class="plat-step-n">5</div><span>Ve a <strong>"Respuestas"</strong> → <strong>"Hoja de cálculo"</strong> para ver resultados en tiempo real.</span></div>
+        </div>
+        <a class="plat-link" href="https://forms.google.com" target="_blank">Abrir Google Forms ↗</a>
+      </div>
+    </div>
+
+    <div class="platform-card">
+      <div class="plat-icon" style="background:#da723f">MS</div>
+      <div>
+        <div class="plat-name">Microsoft Forms <span class="badge free">Gratis con cuenta MS</span></div>
+        <div class="plat-desc">Alternativa si tu organización usa Microsoft 365. Genera resultados automáticos con gráficas y exportación a Excel.</div>
+        <div class="plat-steps">
+          <div class="plat-step"><div class="plat-step-n">1</div><span>Ve a <strong>forms.microsoft.com</strong> con cuenta institucional o Outlook.</span></div>
+          <div class="plat-step"><div class="plat-step-n">2</div><span>Crea un <strong>"Cuestionario"</strong>, agrega preguntas de selección múltiple y activa puntuación.</span></div>
+          <div class="plat-step"><div class="plat-step-n">3</div><span>Comparte el enlace. Los resultados llegan a Excel automáticamente.</span></div>
+        </div>
+        <a class="plat-link org" href="https://forms.microsoft.com" target="_blank">Abrir Microsoft Forms ↗</a>
+      </div>
+    </div>
+
+    <div class="tip-strip">
+      💡 <strong>Opción más rápida:</strong> Sube este archivo HTML a <strong>github.io</strong> (gratis) o compártelo directamente por WhatsApp. Los encuestadores lo abren desde el navegador de su celular sin instalar nada. Para ver resultados centralizados, usa Google Forms con las mismas preguntas.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="pg-quiz">
+  <div id="q-container"></div>
+  <div class="quiz-nav">
+    <button class="btn-nav btn-prev" id="btn-prev" onclick="prevSec()" style="display:none">← Anterior</button>
+    <span class="nav-info" id="nav-info"></span>
+    <button class="btn-nav btn-nxt" id="btn-nxt" onclick="nextSec()">Siguiente →</button>
+    <button class="btn-nav btn-fin" id="btn-fin" onclick="finish()" style="display:none">Ver resultados →</button>
+  </div>
+</div>
+
+<!-- ══════════ RESULTADOS ══════════ -->
+<div id="pg-res"></div>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════════════
+// PREGUNTAS — 30 en 6 secciones (alineadas a rúbrica CAM-HAB-02)
+// ════════════════════════════════════════════════════════
+const SECS = [
+  // ─── SECCIÓN 1: Presentación y legitimación (Criterio crítico 1) ───
+  {
+    id:"s1", label:"Sección 1", color:"blue",
+    title:"Presentación, abordaje y legitimación del estudio",
+    rubric:"Criterio rúbrica 1 — Presentación y legitimación (CRÍTICO)",
+    qs:[
+      {
+        id:"q01",critical:true,
+        text:"Según el guión base de presentación de la capacitación, ¿cuál de los siguientes elementos NO es obligatorio incluir al abordar a un/a encuestado/a?",
+        ctx:"Sección: Abordaje y presentación",
+        opts:["Nombre del encuestador/a y entidad ejecutora.","Propósito del estudio brevemente explicado.","El número de contrato ANSV-124-2025 y el valor económico del mismo.","Duración estimada y carácter voluntario de la participación."],
+        correct:2,
+        fb_ok:"Correcto. El guión base incluye: identificación, entidad, propósito, tiempo y voluntariedad. El valor económico del contrato nunca se menciona al encuestado/a.",
+        fb_err:"El guión base de presentación incluye: nombre + entidad, propósito breve, duración estimada, uso de la info y confirmación de voluntariedad. El valor del contrato no hace parte de la presentación."
+      },
+      {
+        id:"q02",critical:true,
+        text:"Llegas a un establecimiento y el dueño te dice: 'No tengo tiempo, vuelva otro día.' Siguiendo el protocolo de abordaje, ¿cuál es la respuesta más adecuada?",
+        opts:["'Es obligatorio, me mandaron de la ANSV, solo un momento.'","'Entiendo. Son solo 8 minutos — ¿puedo esperar a que termine de atender o prefiere que regrese en una hora?'","'Listo, lleno el formulario con lo que vi y ya.'","'¿Me puede dar el teléfono de alguien que sí pueda responder por usted?'"],
+        correct:1,
+        fb_ok:"Correcto. Respetas su tiempo, ofreces la opción de esperar o reagendar sin presionar. Eso construye legitimidad sin coerción.",
+        fb_err:"La respuesta correcta respeta el tiempo de la fuente, explica brevemente la duración y ofrece alternativas sin presionar. Nunca diligencies sin interacción real ni invoques obligatoriedad."
+      },
+      {
+        id:"q03",critical:false,
+        text:"El plan de capacitación describe cuatro etapas del abordaje en orden. ¿Cuál es la secuencia correcta?",
+        opts:["Pedir autorización → identificarse → explicar propósito → mencionar tiempo.","Identificarse y explicar propósito → mencionar tiempo y uso de info → confirmar voluntariedad → pedir autorización.","Confirmar voluntariedad → identificarse → pedir autorización → explicar propósito.","Mencionar el contrato → explicar tiempo → pedir autorización → confirmar voluntariedad."],
+        correct:1,
+        fb_ok:"Correcto. La línea de tiempo de la presentación es: (1) identidad + propósito, (2) tiempo + uso, (3) voluntariedad, (4) autorización.",
+        fb_err:"La secuencia del guión base es: identidad y propósito → tiempo y uso de la información → voluntariedad → autorización. Pedir autorización antes de explicar el propósito invierte la lógica."
+      },
+      {
+        id:"q04",critical:true,
+        text:"Un motociclista acepta la encuesta pero sus dos amigos empiezan a responder por él con bromas. ¿Cuál es la primera acción correcta?",
+        opts:["Registras lo que dicen los amigos porque puede ser información verdadera.","Suspendes de inmediato y reportas al coordinador como presión de terceros.","Le pides amablemente al encuestado que responda él mismo e intentas crear un momento más privado.","Terminas rápido con respuestas aproximadas para no crear tensión."],
+        correct:2,
+        fb_ok:"Correcto. Primero proteges la interacción directa con la fuente. Solo si la interferencia persiste y distorsiona las respuestas, suspendes y reportas al coordinador.",
+        fb_err:"La primera acción es intentar continuar con la fuente directamente. Suspender de inmediato es una acción posterior si la interferencia no se puede manejar."
+      },
+      {
+        id:"q05",critical:false,
+        text:"Al terminar la encuesta, un motociclista de 19 años te pide que le recomiendes qué casco comprar. ¿Qué haces?",
+        opts:["Le recomiendas cascos con sello NTC 4533 porque es técnicamente correcto.","Le explicas que tu rol es recolectar información, no asesorar, y lo diriges a una tienda certificada o la página de la ANSV.","Le muestras el formulario y señalas los tipos de casco de la lista.","Le dices que todos los cascos son iguales y que lo importante es el precio."],
+        correct:1,
+        fb_ok:"Correcto. El encuestador/a no asesora ni influye en decisiones de compra. Eso comprometería la neutralidad del estudio.",
+        fb_err:"El rol del encuestador/a es recolectar información, no asesorar. Dar recomendaciones — aunque sean técnicamente correctas — va contra el protocolo de neutralidad."
+      }
+    ]
+  },
+
+  // ─── SECCIÓN 2: Aplicación correcta del instrumento (Criterio crítico 2) ───
+  {
+    id:"s2", label:"Sección 2", color:"orange",
+    title:"Instrumentos de recolección y unidades de observación",
+    rubric:"Criterio rúbrica 2 — Aplicación correcta del instrumento (CRÍTICO)",
+    qs:[
+      {
+        id:"q06",critical:true,
+        text:"Llegas a un establecimiento de venta de cascos. El dueño también usa motocicleta diariamente. ¿Qué instrumento aplicas?",
+        opts:["El instrumento de motociclistas, porque él también es usuario y puede dar información de demanda.","El instrumento de establecimientos, porque la unidad de observación es el punto de venta, no el perfil personal del informante.","Ambos instrumentos en la misma visita para maximizar datos.","El que demore menos, según el tiempo disponible del encuestado."],
+        correct:1,
+        fb_ok:"Correcto. La unidad de observación en este punto es el establecimiento. El perfil personal del informante no cambia el instrumento.",
+        fb_err:"La unidad de observación define el instrumento, no el perfil personal del informante. Mezclar los dos universos produce datos inútiles — como lo advierte la diapositiva de 'Dos instrumentos, dos universos'."
+      },
+      {
+        id:"q07",critical:true,
+        text:"¿Cuál de los siguientes temas pertenece exclusivamente a la encuesta de MOTOCICLISTAS y NO a la de establecimientos?",
+        opts:["Canales de abastecimiento del casco.","Percepción del riesgo vial y disposición a pagar por un casco certificado.","Tipos de cascos comercializados y rangos de precio.","Origen del producto: nacional o importado."],
+        correct:1,
+        fb_ok:"Correcto. La percepción del riesgo vial y la disposición a pagar son variables de la perspectiva de la demanda — encuesta de motociclistas.",
+        fb_err:"Canales de abastecimiento, tipos comercializados y origen son variables de la oferta (establecimientos). La percepción del riesgo y la disposición a pagar corresponden a la demanda (motociclistas)."
+      },
+      {
+        id:"q08",critical:false,
+        text:"El estudio prevé un mínimo de encuestas a nivel nacional. ¿Cuál es la combinación correcta?",
+        opts:["6.347 a establecimientos y 1.940 a motociclistas.","1.940 a establecimientos y 6.347 a motociclistas.","4.000 a cada universo.","El contrato no define metas por universo."],
+        correct:1,
+        fb_ok:"Correcto. 1.940 encuestas a establecimientos (perspectiva de la oferta) y 6.347 a motociclistas (perspectiva de la demanda), para un total de 8.287.",
+        fb_err:"La meta es 1.940 a establecimientos y 6.347 a motociclistas. Invertirlos es un error frecuente que puede afectar la asignación de trabajo en campo."
+      },
+      {
+        id:"q09",critical:true,
+        text:"La encuesta de establecimiento incluye una sección sobre 'Estrategias de asesoría al cliente'. ¿Qué tipo de información recoge este bloque?",
+        opts:["Cómo el motociclista decide qué casco comprar según su experiencia de compra.","Cómo el establecimiento orienta a sus clientes al momento de vender un casco, incluyendo criterios de recomendación.","Los planes de seguridad vial del establecimiento para sus empleados.","El conocimiento del encuestado sobre la norma NTC 4533."],
+        correct:1,
+        fb_ok:"Correcto. Este bloque captura la lógica de asesoría comercial desde la perspectiva del establecimiento — cómo venden, no cómo compran.",
+        fb_err:"'Estrategias de asesoría al cliente' recoge cómo el comercio orienta al comprador. Es una variable de la oferta, no de la demanda ni de las políticas internas."
+      },
+      {
+        id:"q10",critical:false,
+        text:"La región Central tiene la mayor meta de encuestas a establecimientos (600). ¿Cuál es el factor principal que explica este peso según el plan de capacitación?",
+        opts:["Es la región con mayor área geográfica del país.","Alta densidad urbana y fuerte presencia de comercio de motos y accesorios en Bogotá D.C.","Es la región con mayor número de motociclistas registrados en el RUNT.","Fue seleccionada aleatoriamente por el equipo de diseño muestral."],
+        correct:1,
+        fb_ok:"Correcto. La región Central, liderada por Bogotá D.C. (350 de las 600 encuestas), concentra la mayor densidad de establecimientos comercializadores de cascos.",
+        fb_err:"La alta densidad urbana y la concentración del comercio en Bogotá explica el peso de la región Central. El plan señala que esta región enfrenta 'tiempos reducidos de respuesta y fuerte presión operativa'."
+      }
+    ]
+  },
+
+  // ─── SECCIÓN 3: KoBoToolbox y calidad del dato (Criterios críticos 3 y 4) ───
+  {
+    id:"s3", label:"Sección 3", color:"blue",
+    title:"KoBoToolbox, registro digital y calidad del dato",
+    rubric:"Criterios rúbrica 3 y 4 — KoBoToolbox + Calidad del diligenciamiento (CRÍTICOS)",
+    qs:[
+      {
+        id:"q11",critical:true,
+        text:"El protocolo KoBoToolbox establece 6 pasos en orden. ¿Cuál es el orden correcto?",
+        opts:["Fotografías → GPS → Abrir formulario → Diligenciar → Sincronizar → Reportar.","Abrir formulario correcto → Diligenciar con cuidado → Georreferenciación en punto real → Fotografías → Sincronizar → Reportar al coordinador/a.","Reportar → Sincronizar → Diligenciar → GPS → Abrir formulario → Fotografías.","GPS → Abrir formulario → Fotografías → Diligenciar → Reportar → Sincronizar."],
+        correct:1,
+        fb_ok:"Correcto. El orden es: (1) abrir formulario correcto, (2) diligenciar, (3) GPS en punto real, (4) fotografías, (5) sincronizar, (6) reportar al coordinador/a.",
+        fb_err:"El protocolo de KoBoToolbox presentado en la capacitación tiene un orden específico: formulario → diligenciamiento → GPS → fotos → sincronización → reporte. Alterarlo compromete la trazabilidad."
+      },
+      {
+        id:"q12",critical:true,
+        text:"Al revisar tus encuestas del día notas que 8 registros seguidos tienen coordenadas GPS exactamente iguales, aunque fueron aplicadas en puntos distintos. ¿Qué haces?",
+        opts:["No haces nada; KoBoToolbox puede registrar el mismo punto si hay problemas de señal.","Corriges manualmente las coordenadas en los registros desde casa.","Reportas de inmediato al coordinador/a como anomalía crítica que puede indicar que las encuestas no se aplicaron donde se reportó.","Borras los 8 registros y los rehaces al día siguiente."],
+        correct:2,
+        fb_ok:"Correcto. Este caso es exactamente el Caso 2 de la capacitación. Es una señal de alerta crítica que debe reportarse al coordinador/a — nunca corregir coordenadas manualmente.",
+        fb_err:"Coordenadas GPS idénticas en puntos distintos es una alerta crítica de trazabilidad. El protocolo indica reportar al coordinador/a, no corregir manualmente ni ignorar."
+      },
+      {
+        id:"q13",critical:true,
+        text:"Terminas la jornada y no tienes conexión a internet para sincronizar. ¿Cuál es la acción correcta?",
+        opts:["Borras las encuestas para evitar que se corrompan y las rehaces cuando haya señal.","Dejas las encuestas guardadas localmente en KoBoToolbox, buscas conectividad en cuanto puedas y reportas el estado de sincronización pendiente al coordinador/a.","Envías las respuestas por WhatsApp al coordinador/a para que él/ella las ingrese al sistema.","Esperas hasta el día siguiente sin reportar nada."],
+        correct:1,
+        fb_ok:"Correcto. KoBoToolbox guarda localmente. Debes reportar el estado de sincronización pendiente al coordinador/a — nunca borrar encuestas ya diligenciadas.",
+        fb_err:"KoBoToolbox guarda los registros localmente aunque no haya internet. Debes reportar el estado al coordinador/a y sincronizar cuando tengas señal. Borrar o no reportar son errores graves."
+      },
+      {
+        id:"q14",critical:true,
+        text:"¿Qué indica el plan de capacitación respecto a la calidad del diligenciamiento?",
+        opts:["Está permitido completar campos vacíos por intuición si la respuesta parece lógica según el contexto del encuestado.","Cada respuesta debe ser verificable, coherente y útil. Se prohíbe diligenciar por intuición, completar vacíos sin evidencia o alterar coordenadas, tiempos o registros.","El encuestador/a puede redondear precios o tiempos si la fuente no da cifras exactas.","La calidad del dato es responsabilidad del coordinador/a, no del encuestador/a."],
+        correct:1,
+        fb_ok:"Correcto. El enfoque de 'Rigor del dato' prohíbe expresamente completar por intuición o alterar cualquier registro. Es uno de los 6 enfoques transversales del plan.",
+        fb_err:"El plan establece claramente en el enfoque de 'Rigor del dato' que cada respuesta debe ser verificable. Completar por intuición, redondear o alterar datos son faltas graves."
+      },
+      {
+        id:"q15",critical:false,
+        text:"Una encuesta de establecimiento que normalmente toma entre 8 y 12 minutos aparece con un tiempo de aplicación de 47 segundos y todas las preguntas con respuesta. ¿Qué haces?",
+        opts:["La aceptas como válida porque todas las preguntas tienen respuesta.","La reportas al coordinador/a como anomalía: tiempo atípico puede indicar que la encuesta no fue aplicada con interacción real con la fuente.","La borras y la rehaces sin reportar nada.","Le preguntas al coordinador/a si ese tiempo es aceptable antes de reportar."],
+        correct:1,
+        fb_ok:"Correcto. Tiempos atípicamente bajos son señal de alerta definida en el plan. El coordinador/a debe decidir si la encuesta es válida.",
+        fb_err:"Un tiempo de 47 segundos para un formulario de 8-12 minutos es una señal de alerta crítica. El plan establece que estas anomalías deben reportarse al coordinador/a."
+      }
+    ]
+  },
+
+  // ─── SECCIÓN 4: Consentimiento, ética y género (Criterio crítico 5) ───
+  {
+    id:"s4", label:"Sección 4", color:"green",
+    title:"Ética, consentimiento, confidencialidad y enfoque de género",
+    rubric:"Criterio rúbrica 5 — Consentimiento, confidencialidad y trato digno (CRÍTICO)",
+    qs:[
+      {
+        id:"q16",critical:true,
+        text:"Según el protocolo ético de la capacitación, ¿cuál de las siguientes acciones está PROHIBIDA expresamente?",
+        opts:["Explicar el consentimiento antes de empezar la encuesta.","Tocar o manipular el casco del encuestado/a sin autorización expresa.","Garantizar la confidencialidad de la información recolectada.","Registrar como 'No sabe / no responde' cuando la fuente no confirma un dato."],
+        correct:1,
+        fb_ok:"Correcto. El protocolo ético prohíbe tocar el casco sin autorización expresa — esa acción no está contemplada en el protocolo y puede comprometer la relación con la fuente.",
+        fb_err:"El protocolo ético prohíbe: coerción, inferir datos no confirmados, y tocar el casco sin autorización. Las otras opciones son acciones que el protocolo ordena hacer."
+      },
+      {
+        id:"q17",critical:true,
+        text:"Un comerciante acepta la encuesta pero te pregunta: '¿Quién va a ver esta información mía?' ¿Cuál es la respuesta más adecuada?",
+        opts:["'Es absolutamente confidencial, nadie va a saber que usted respondió, se lo juro.'","'Es para la ANSV. Los datos se analizan de forma agregada para diseñar políticas públicas; su nombre nunca aparece en los resultados.'","'Es solo un trámite del gobierno, no se preocupe por eso.'","'Si no confía, puede no responder las preguntas que no quiera.'"],
+        correct:1,
+        fb_ok:"Correcto. Es la respuesta del Caso 1 de la capacitación. Explica el propósito real y el uso agregado sin hacer promesas que el protocolo no garantiza.",
+        fb_err:"La respuesta correcta es la del Caso 1 de la presentación: explica propósito (ANSV, política pública) y uso agregado. Nunca prometas confidencialidad absoluta ni minimices la preocupación."
+      },
+      {
+        id:"q18",critical:false,
+        text:"El enfoque de género de la capacitación indica que el encuestador/a debe:",
+        opts:["Asumir que en un taller mecánico el informante principal siempre será un hombre.","Evitar suposiciones sobre quién conduce, compra o decide, y usar lenguaje respetuoso reconociendo diferencias de experiencia y movilidad.","Aplicar la encuesta de motociclistas solo a hombres, pues son el universo más relevante.","Preguntar primero al hombre si hay parejas presentes, dado que generalmente maneja las finanzas."],
+        correct:1,
+        fb_ok:"Correcto. El enfoque de género del plan prohíbe las suposiciones de roles y ordena usar lenguaje respetuoso reconociendo diferencias reales de experiencia y exposición al riesgo.",
+        fb_err:"El plan prohíbe expresamente las suposiciones de género. 'Las mujeres también conducen, compran y deciden' — dice la diapositiva de protocolo ético. No asignes roles por apariencia."
+      },
+      {
+        id:"q19",critical:true,
+        text:"Según el protocolo, ¿cuándo el encuestador/a está autorizado/a a NO obtener consentimiento informado antes de iniciar la encuesta?",
+        opts:["Cuando la persona parece estar de acuerdo según su lenguaje corporal.","Cuando la encuesta es muy corta y no solicita datos sensibles.","Cuando el coordinador/a dio autorización verbal de agilizar.","El consentimiento siempre es obligatorio antes de iniciar cualquier encuesta."],
+        correct:3,
+        fb_ok:"Correcto. El consentimiento informado es siempre obligatorio. La rúbrica CAM-HAB-02 lo clasifica como criterio crítico.",
+        fb_err:"El consentimiento informado no tiene excepciones. Es un criterio crítico de la rúbrica — sin él, la encuesta no puede iniciarse."
+      },
+      {
+        id:"q20",critical:false,
+        text:"Una motociclista responde bien la encuesta pero al final le hace una pregunta personal al encuestador/a de manera amistosa. El encuestador/a debe:",
+        opts:["Responder con naturalidad para construir confianza y luego continuar.","Mantener siempre el rol profesional, responder brevemente si es necesario y no compartir opiniones sobre el mercado de cascos ni las respuestas de otras fuentes.","Compartir observaciones del mercado local para parecer experto y ganar credibilidad.","Ignorar la pregunta sin responder para mantenerse neutral."],
+        correct:1,
+        fb_ok:"Correcto. El encuestador/a mantiene el rol profesional. Confidencialidad significa no compartir información de otros encuestados ni opiniones sobre el mercado.",
+        fb_err:"El encuestador/a mantiene su rol profesional. No comparte información de otras encuestas, no emite opiniones sobre el mercado y protege la confidencialidad de todas las fuentes."
+      }
+    ]
+  },
+
+  // ─── SECCIÓN 5: Casos difíciles y reporte (Criterio 6) ───
+  {
+    id:"s5", label:"Sección 5", color:"orange",
+    title:"Manejo de casos difíciles y reporte al coordinador/a",
+    rubric:"Criterio rúbrica 6 — Manejo de casos difíciles y reporte (no crítico)",
+    qs:[
+      {
+        id:"q21",critical:false,
+        text:"Una encuestada de 47 años (Caso 4 de la presentación) da cifras contradictorias sobre el precio mínimo del casco y finalmente dice que 'toca preguntarle al esposo'. ¿Cómo registras el campo de precio?",
+        opts:["Calculas el promedio de los valores que mencionó y lo registras.","Registras el valor más bajo que mencionó porque es el mínimo.","Marcas 'No sabe / no responde' y anotas en observaciones que sugirió consultar a otra persona.","Llamas al esposo para completar la información."],
+        correct:2,
+        fb_ok:"Correcto. Cuando la fuente no confirma un dato numérico, 'No sabe / no responde' es la única opción válida. Nunca promedies ni uses valores no confirmados.",
+        fb_err:"No se puede promediar, usar el valor mínimo no confirmado ni contactar a terceros sin autorización del protocolo. 'No sabe / no responde' + nota en observaciones es la respuesta correcta."
+      },
+      {
+        id:"q22",critical:false,
+        text:"Llegas a una zona que el coordinador/a marcó previamente como de alerta de seguridad. ¿Qué acción es correcta?",
+        opts:["Entras igualmente para cumplir la cuota diaria; la seguridad es responsabilidad personal.","Suspendes la actividad en esa zona, te retiras con calma y reportas de inmediato al coordinador/a para recibir instrucciones.","Esperas en la entrada hasta que la situación mejore espontáneamente.","Aplicas las encuestas lo más rápido posible para salir pronto."],
+        correct:1,
+        fb_ok:"Correcto. El enfoque de 'Seguridad y autocuidado' del plan es claro: la seguridad siempre está por encima del cumplimiento de una cuota.",
+        fb_err:"El plan de capacitación establece que la seguridad siempre está por encima de la cuota. Ante una alerta territorial: suspende, retírate y reporta. Nunca improvises en zonas de riesgo."
+      },
+      {
+        id:"q23",critical:false,
+        text:"Un encuestado acepta pero muestra respuesta hostil a mitad de la encuesta, levanta la voz y hace gestos amenazantes. ¿Qué haces?",
+        opts:["Intentas calmarlo argumentando la importancia del estudio para no perder la encuesta.","Terminas con respuestas rápidas para salir cuanto antes.","Agradeces su tiempo, te retiras con calma y reportas la incidencia al coordinador/a.","Le pides que baje la voz y continúas con la encuesta."],
+        correct:2,
+        fb_ok:"Correcto. Ante respuesta hostil o agresiva: no argumentes, agradece y retírate. La diapositiva de 'Manejo de casos difíciles' lo dice explícitamente.",
+        fb_err:"Ante hostilidad o agresividad: no argumentes, agradece y retírate. Nunca priorizas completar la encuesta sobre tu seguridad. Reporta al coordinador/a."
+      },
+      {
+        id:"q24",critical:false,
+        text:"¿Cuándo debe activarse la ruta de novedad con el coordinador/a?",
+        opts:["Solo cuando hay una zona de inseguridad.","Solo cuando se acaba la batería del dispositivo.","Ante rechazos, hostilidad, zonas de riesgo, datos inconsistentes que no se pueden resolver, o cualquier situación que supere la capacidad de decisión del encuestador/a.","Solo cuando el encuestado se niega a firmar el consentimiento."],
+        correct:2,
+        fb_ok:"Correcto. La ruta de novedad cubre múltiples situaciones: rechazos, hostilidad, riesgo, inconsistencias graves y cualquier caso que exceda la capacidad de resolución del encuestador/a.",
+        fb_err:"La ruta de novedad no es solo para situaciones de seguridad. Cubre: rechazos, hostilidad, riesgo territorial, inconsistencias graves en datos, fallas técnicas y cualquier situación no prevista."
+      },
+      {
+        id:"q25",critical:false,
+        text:"Una encuestada de 24 años (Caso 3 de la presentación) dice que su casco lo compró en el semáforo y 'no sabe si tiene lo que usted dice'. ¿Cómo registras el campo de certificación NTC?",
+        opts:["'No tiene certificación', porque el canal de compra indica que es informal.","'No sabe / no responde', porque la fuente no puede confirmar la certificación.","'Sí tiene certificación', para no dejar el campo vacío.","Buscas el sello en el casco tú mismo y marcas según lo que encuentres."],
+        correct:1,
+        fb_ok:"Correcto. Este es exactamente el Caso 3 de la presentación. El lugar de compra no certifica el casco — 'No sabe / no responde' es la única respuesta metodológicamente válida.",
+        fb_err:"El canal de compra no determina la certificación. Sin confirmación directa de la fuente (o evidencia del protocolo), la respuesta correcta es siempre 'No sabe / no responde'."
+      }
+    ]
+  },
+
+  // ─── SECCIÓN 6: Cierre diario, trazabilidad y habilitación (Criterio 7) ───
+  {
+    id:"s6", label:"Sección 6", color:"green",
+    title:"Cierre diario, trazabilidad y criterios de habilitación",
+    rubric:"Criterio rúbrica 7 — Cierre de jornada (no crítico) + Criterios de habilitación",
+    qs:[
+      {
+        id:"q26",critical:false,
+        text:"El checklist diario del encuestador/a incluye 8 ítems. ¿Cuál de los siguientes NO forma parte de ese checklist?",
+        opts:["Me presenté correctamente y expliqué el propósito sin inducir respuestas.","Apliqué el instrumento correcto al actor correcto.","Elaboré el análisis estadístico de las encuestas del día.","Sincronicé o dejé reporte de sincronización pendiente justificada."],
+        correct:2,
+        fb_ok:"Correcto. El análisis estadístico es responsabilidad del equipo de análisis, no del encuestador/a. El cierre diario del encuestador/a cubre presentación, instrumento, registro, consentimiento, evidencias, novedades, sincronización y entrega.",
+        fb_err:"El checklist del encuestador/a incluye: presentación, instrumento correcto, registro en punto real, consentimiento, evidencias, novedades, sincronización y entrega al coordinador/a. El análisis estadístico no es parte de este rol."
+      },
+      {
+        id:"q27",critical:false,
+        text:"Según el plan, ¿cuál es el criterio mínimo de asistencia para poder participar en el piloto o despliegue territorial?",
+        opts:["100% de asistencia a todas las jornadas de capacitación.","Asistencia mínima del 90% a las jornadas de capacitación.","Cualquier porcentaje de asistencia, siempre que haya firmado el acta.","El criterio de asistencia no está definido en el plan."],
+        correct:1,
+        fb_ok:"Correcto. El plan y la rúbrica establecen asistencia mínima del 90%, más aprobación de la práctica observada y la prueba corta.",
+        fb_err:"El plan define 4 componentes de habilitación: asistencia (mínimo 90%), prueba corta (mínimo 80/100), simulación observada aprobada y piloto controlado. Ninguno reemplaza a otro."
+      },
+      {
+        id:"q28",critical:false,
+        text:"En la escala de valoración de la rúbrica CAM-HAB-02, ¿qué significa obtener '1 punto' en un criterio?",
+        opts:["El encuestador/a cumple plenamente el criterio sin apoyo relevante.","El encuestador/a cumple parcialmente o requiere retroalimentación/refuerzo para salida segura a campo.","El encuestador/a no cumple el criterio y no puede ser habilitado.","El encuestador/a está exento de ese criterio según su experiencia previa."],
+        correct:1,
+        fb_ok:"Correcto. La escala es: 2 = cumple plenamente, 1 = cumple parcialmente / requiere refuerzo, 0 = no cumple / brecha crítica.",
+        fb_err:"La rúbrica tiene tres niveles: 2 (cumple plenamente), 1 (cumple parcialmente / requiere refuerzo para salida segura), 0 (no cumple o brecha crítica)."
+      },
+      {
+        id:"q29",critical:true,
+        text:"¿Qué ocurre cuando un criterio marcado como CRÍTICO en la rúbrica obtiene 0 puntos?",
+        opts:["El encuestador/a puede salir a campo con supervisión reforzada.","El encuestador/a no puede quedar habilitado/a hasta nuevo refuerzo y nueva verificación.","El coordinador/a decide discrecionalmente si habilita o no.","El criterio crítico en 0 no afecta el resultado si los demás criterios compensan el puntaje."],
+        correct:1,
+        fb_ok:"Correcto. La rúbrica es clara: si un criterio crítico obtiene 0, la habilitación es imposible hasta que se supere el refuerzo y se realice nueva verificación.",
+        fb_err:"La rúbrica CAM-HAB-02 establece explícitamente: 'Si un criterio marcado como crítico obtiene 0, la persona no podrá quedar habilitada hasta nuevo refuerzo y nueva verificación.' No hay excepciones."
+      },
+      {
+        id:"q30",critical:false,
+        text:"El plan establece que 'ningún integrante sale a campo solo por haber asistido'. ¿Qué cuatro competencias debe demostrar además?",
+        opts:["Haber firmado el acta, tener el dispositivo instalado, conocer la ruta de desplazamiento y saber conducir una moto.","Comprensión del instrumento o guía, manejo básico del dispositivo, capacidad de presentación, conocimiento de la ruta de escalamiento y cumplimiento del protocolo ético.","Dominar el análisis estadístico, conocer la NTC 4533 de memoria, haber aplicado más de 50 encuestas previas y tener vehículo propio.","Haber asistido al 100%, completado la prueba, firmado el protocolo y haber practicado con el supervisor en campo."],
+        correct:1,
+        fb_ok:"Correcto. El plan define exactamente: comprensión del instrumento · manejo del dispositivo · capacidad de presentación · ruta de escalamiento · protocolo ético.",
+        fb_err:"El plan establece 5 competencias demostrables además de la asistencia: comprensión del instrumento, manejo del dispositivo, capacidad de presentación, ruta de escalamiento y protocolo ético."
+      }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════
+// RÚBRICA — mapa de criterios y preguntas asociadas
+// ════════════════════════════════════════════════════════
+const RUBRIC_CRITERIA = [
+  { name:"Presentación y legitimación del estudio", critical:true,  qids:["q01","q02","q03","q04","q05"] },
+  { name:"Aplicación correcta del instrumento",      critical:true,  qids:["q06","q07","q08","q09","q10"] },
+  { name:"Manejo de KoBoToolbox y registro digital", critical:true,  qids:["q11","q12","q13"] },
+  { name:"Calidad del diligenciamiento",             critical:true,  qids:["q14","q15"] },
+  { name:"Consentimiento, confidencialidad y trato", critical:true,  qids:["q16","q17","q18","q19","q20"] },
+  { name:"Manejo de casos difíciles y reporte",      critical:false, qids:["q21","q22","q23","q24","q25"] },
+  { name:"Cierre de jornada y habilitación",         critical:false, qids:["q26","q27","q28","q29","q30"] },
+];
+
+// all questions flat
+const ALL_QS = SECS.flatMap(s=>s.qs);
+const TOTAL = ALL_QS.length;
+
+// state
+let ST = { name:"", secIdx:0, answers:{}, answered:{}, startTime:null };
+
+function startQuiz(){
+  const n = document.getElementById('nombre').value.trim();
+  if(!n){ document.getElementById('nombre').style.borderColor='var(--red)'; document.getElementById('nombre').focus(); return; }
+  ST.name = n; ST.startTime = Date.now();
+  document.getElementById('pg-cover').style.display='none';
+  document.getElementById('pg-quiz').style.display='block';
+  document.getElementById('hdr-prog').style.display='flex';
+  renderSec();
+}
+
+function renderSec(){
+  const sec = SECS[ST.secIdx];
+  let html = `<div class="sec-chip ${sec.color}">${sec.label} — ${sec.title}</div>`;
+  html += `<div style="font-size:12px;color:var(--gray400);margin-bottom:16px;padding:8px 12px;background:var(--white);border-radius:var(--rs);border:1px solid var(--gray200)">${sec.rubric}</div>`;
+
+  sec.qs.forEach((q, qi)=>{
+    const gn = SECS.slice(0,ST.secIdx).reduce((a,s)=>a+s.qs.length,0)+qi+1;
+    const done = ST.answered[q.id];
+    const ua = ST.answers[q.id];
+
+    html+=`<div class="q-card" id="card-${q.id}">
+      <div class="q-hd">
+        <div class="q-num ${sec.color=='orange'?'org':sec.color=='green'?'grn':''} ${q.critical?'crit':''}">${gn}</div>
+        <div style="flex:1">
+          <div class="q-txt">${q.text}</div>
+          ${q.ctx?`<div class="q-ctx">${q.ctx}</div>`:''}
+          ${q.critical?`<span class="q-crit-tag">⚑ Criterio crítico (rúbrica)</span>`:''}
+        </div>
+      </div>
+      <div class="q-opts">`;
+
+    q.opts.forEach((opt,oi)=>{
+      let cls='';
+      if(done){
+        if(oi===q.correct) cls = oi===ua?'ok':'show-ok';
+        else if(oi===ua) cls='err';
+      } else if(ST.answers[q.id]===oi) cls='sel';
+      html+=`<div class="opt ${cls}" id="opt-${q.id}-${oi}" onclick="${done?'':'`pickOpt(\''+q.id+'\','+oi+','+q.correct+',\''+esc(q.fb_ok)+'\',\''+esc(q.fb_err)+'\')'}">
+        <span class="opt-k">${String.fromCharCode(65+oi)}</span>
+        <span>${opt}</span>
+      </div>`;
+    });
+
+    html+=`</div>`;
+    if(done){
+      const ok=ua===q.correct;
+      html+=`<div class="q-fb ${ok?'ok':'err'} show"><strong>${ok?'✓ Correcto':'✗ Incorrecto'} — </strong>${ok?q.fb_ok:q.fb_err}</div>`;
+    } else {
+      html+=`<div class="q-fb" id="fb-${q.id}"></div>`;
+    }
+    html+=`</div>`;
+  });
+
+  document.getElementById('q-container').innerHTML = html;
+  updateNav(); updateProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function esc(s){ return s.replace(/'/g,"&#39;").replace(/"/g,"&quot;"); }
+
+function pickOpt(qid,oi,correct,fbOk,fbErr){
+  if(ST.answered[qid]) return;
+  ST.answers[qid]=oi; ST.answered[qid]=true;
+  const isOk=oi===correct;
+  const q=ALL_QS.find(q=>q.id===qid);
+  q.opts.forEach((_,i)=>{
+    const el=document.getElementById(`opt-${qid}-${i}`);
+    if(!el) return;
+    el.onclick=null;
+    if(i===correct) el.className=`opt ${i===oi?'ok':'show-ok'}`;
+    else if(i===oi) el.className='opt err';
+    else el.style.opacity='.4';
+  });
+  const fb=document.getElementById(`fb-${qid}`);
+  if(fb){
+    fb.className=`q-fb ${isOk?'ok':'err'} show`;
+    fb.innerHTML=`<strong>${isOk?'✓ Correcto':'✗ Incorrecto'} — </strong>${(isOk?fbOk:fbErr).replace(/&#39;/g,"'")}`;
+  }
+  updateProg(); updateNav();
+}
+
+function updateNav(){
+  const sec=SECS[ST.secIdx];
+  const allDone=sec.qs.every(q=>ST.answered[q.id]);
+  const isLast=ST.secIdx===SECS.length-1;
+  document.getElementById('btn-prev').style.display=ST.secIdx>0?'block':'none';
+  document.getElementById('btn-nxt').style.display=!isLast?'block':'none';
+  document.getElementById('btn-fin').style.display=isLast?'block':'none';
+  document.getElementById('btn-nxt').disabled=!allDone;
+  if(isLast){ const ad=SECS.every(s=>s.qs.every(q=>ST.answered[q.id])); document.getElementById('btn-fin').disabled=!ad; }
+  const done=sec.qs.filter(q=>ST.answered[q.id]).length;
+  document.getElementById('nav-info').textContent=`${sec.label} · ${done} de ${sec.qs.length} respondidas`;
+}
+
+function updateProg(){
+  const done=Object.keys(ST.answered).length;
+  const pct=Math.round(done/TOTAL*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('plbl').textContent=`${done}/${TOTAL}`;
+}
+
+function nextSec(){ if(ST.secIdx<SECS.length-1){ ST.secIdx++; renderSec(); } }
+function prevSec(){ if(ST.secIdx>0){ ST.secIdx--; renderSec(); } }
+
+// ════════════════════════════════════════════════════════
+// RESULTADOS
+// ════════════════════════════════════════════════════════
+function finish(){
+  const correct = ALL_QS.filter(q=>ST.answers[q.id]===q.correct).length;
+  const pct = Math.round(correct/TOTAL*100);
+  const pass = correct>=24;
+  const elapsed = Math.round((Date.now()-ST.startTime)/60000);
+  const dateStr = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
+
+  document.getElementById('pg-quiz').style.display='none';
+  document.getElementById('hdr-prog').style.display='none';
+
+  // rubric scores
+  const rubricRows = RUBRIC_CRITERIA.map(cr=>{
+    const total = cr.qids.length;
+    const correctC = cr.qids.filter(id=>{
+      const q=ALL_QS.find(q=>q.id===id);
+      return q && ST.answers[id]===q.correct;
+    }).length;
+    // score 0-2
+    const ratio = correctC/total;
+    const score = ratio>=0.8?2:ratio>=0.5?1:0;
+    const critical0 = cr.critical && score===0;
+    return {...cr, correctC, total, score, critical0};
+  });
+
+  const hasCritical0 = rubricRows.some(r=>r.critical0);
+  const rubricResult = pass && !hasCritical0 ? 'HABILITADO/A' : hasCritical0 ? 'NO HABILITADO/A' : pass ? 'HABILITADO/A CON REFUERZO' : 'HABILITADO/A CON REFUERZO';
+  const finalPass = rubricResult==='HABILITADO/A';
+  const finalFail = rubricResult==='NO HABILITADO/A';
+
+  const wrongQs = ALL_QS.filter(q=>ST.answers[q.id]!==q.correct).map(q=>({
+    text:q.text, yourAns:q.opts[ST.answers[q.id]], rightAns:q.opts[q.correct], critical:q.critical
+  }));
+
+  const el = document.getElementById('pg-res');
+  el.style.display='block';
+
+  let html=`
+  <div class="res-hero ${finalPass?'pass':'fail'}">
+    <div class="res-verdict">${rubricResult === 'HABILITADO/A' ? '✓ Evaluación superada' : rubricResult==='NO HABILITADO/A' ? '⚠ No habilitado/a — requiere refuerzo urgente' : '◐ Habilitado/a con refuerzo requerido'}</div>
+    <div class="res-score">${pct}<span style="font-size:34px;font-weight:400">%</span></div>
+    <div class="res-of">${correct} de ${TOTAL} respuestas correctas</div>
+    <div class="res-msg">${finalPass?'Demuestras dominio de los instrumentos, el protocolo y la ética del estudio. Listo/a para campo.':hasCritical0?'Uno o más criterios críticos de la rúbrica obtuvieron 0. Se requiere refuerzo y nueva verificación antes de salir a campo.':'Resultado parcial — puedes salir a campo con acompañamiento y refuerzo puntual en los criterios débiles.'}</div>
+    <div class="res-sub">${ST.name} · ${dateStr} · ${elapsed} min · Contrato ANSV-124-2025</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="scard blue"><div class="sn">${correct}/${TOTAL}</div><div class="sl">Correctas</div></div>
+    <div class="scard ${finalPass?'green':finalFail?'red':'org'}"><div class="sn">${pct}%</div><div class="sl">Puntaje</div></div>
+    <div class="scard red"><div class="sn">${TOTAL-correct}</div><div class="sl">Incorrectas</div></div>
+    <div class="scard org"><div class="sn">${elapsed} min</div><div class="sl">Tiempo</div></div>
+  </div>
+
+  <div class="rubric-result">
+    <h3>Resultado por criterio de rúbrica (CAM-HAB-02)</h3>
+    ${rubricRows.map(r=>`
+    <div class="crit-row">
+      <div class="crit-score s${r.score}">${r.score}/2</div>
+      <div class="crit-label">
+        ${r.name}${r.critical?`<span class="crit-critical">CRÍTICO</span>`:''}
+        <small>${r.correctC} de ${r.total} preguntas correctas · ${r.score===2?'Cumple plenamente':r.score===1?'Cumple parcialmente — refuerzo recomendado':'No cumple — requiere reentrenamiento'}${r.critical0?' ⚠ BLOQUEA HABILITACIÓN':''}</small>
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+  if(wrongQs.length>0){
+    html+=`<div class="sec-review"><h3>Preguntas para reforzar (${wrongQs.length})</h3>${
+      wrongQs.map(w=>`<div class="rev-item">
+        <div class="rev-icon err">✗</div>
+        <div style="flex:1">
+          <div class="rev-q">${w.critical?'<span class="q-crit-tag" style="font-size:10px">⚑ Crítico</span> ':''}${w.text}</div>
+          <div class="rev-a">Tu respuesta: <span class="wa">${w.yourAns||'—'}</span></div>
+          <div class="rev-a">Correcta: <span class="ra">${w.rightAns}</span></div>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  const resultTxt=`RESULTADO DE EVALUACIÓN — ANSV-124-2025
+Encuestador/a: ${ST.name}
+Fecha: ${dateStr}
+Puntaje: ${correct}/${TOTAL} (${pct}%)
+Tiempo: ${elapsed} min
+Resultado rúbrica CAM-HAB-02: ${rubricResult}
+
+Criterios de rúbrica:
+${rubricRows.map(r=>`  ${r.name}${r.critical?' [CRÍTICO]':''}: ${r.score}/2 — ${r.correctC}/${r.total} correctas`).join('\n')}
+
+${hasCritical0?'⚠ ACCIÓN REQUERIDA: Refuerzo y nueva verificación antes de salida a campo.':finalPass?'✓ Sin acciones críticas pendientes.':'◐ Refuerzo recomendado en criterios con puntaje 1.'}`;
+
+  html+=`
+  <div class="share-box">
+    <h3>Comparte tu resultado con el coordinador/a</h3>
+    <p>Copia el texto y envíalo por WhatsApp o correo. Incluye tu nombre, puntaje y el resultado por criterio de rúbrica.</p>
+    <button class="btn-copy" onclick="copyRes(\`${resultTxt.replace(/`/g,"'")}\`,this)">Copiar resultado</button>
+  </div>
+  <button class="btn-retry" onclick="retryQuiz()">Repetir evaluación desde el inicio</button>`;
+
+  el.innerHTML=html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyRes(txt,btn){
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='¡Copiado!'; btn.style.background='var(--green)';
+    setTimeout(()=>{ btn.textContent='Copiar resultado'; btn.style.background=''; },2500);
+  }).catch(()=>prompt('Copia este texto:',txt));
+}
+
+function retryQuiz(){
+  ST={name:ST.name,secIdx:0,answers:{},answered:{},startTime:Date.now()};
+  document.getElementById('pg-res').style.display='none';
+  document.getElementById('pg-res').innerHTML='';
+  document.getElementById('pg-quiz').style.display='block';
+  document.getElementById('hdr-prog').style.display='flex';
+  renderSec();
+}
+</script>
+</body>
+</html>
